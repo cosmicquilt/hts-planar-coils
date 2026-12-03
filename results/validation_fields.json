@@ -1,0 +1,98 @@
+{
+  "loop_polygon": {
+    "n_segments": [
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "max_rel_err_vertices_on_circle": [
+      0.07120407089469101,
+      0.021382534737488062,
+      0.00560759275466617,
+      0.0014054534656613485,
+      0.00035153732888371087,
+      8.789519670692229e-05
+    ],
+    "max_rel_err_equal_area": [
+      0.03390533256821906,
+      0.001979916594633828,
+      1.1807706509390024e-05,
+      4.056571660542873e-07,
+      2.539270703410901e-08,
+      1.5870099411507658e-09
+    ],
+    "n_points": 200
+  },
+  "pancake": {
+    "a1": 0.08,
+    "a2": 0.1,
+    "height": 0.012,
+    "turns": 200,
+    "current_A": 500.0,
+    "J_e_A_per_mm2": 416.6666666666666,
+    "peak_B_semi_analytic": 2.714429024248509,
+    "fem": [
+      {
+        "h_fine_mm": 3.3333333333333335,
+        "far_boundary_m": 2.4000000000000004,
+        "nodes": 6972,
+        "max_conductor_diff_over_peak": 0.019573326574066022,
+        "peak_B_fem": 2.6945971817911203,
+        "max_on_axis_err_over_center": 0.005337089354335046,
+        "seconds": 0.4
+      },
+      {
+        "h_fine_mm": 1.6666666666666667,
+        "far_boundary_m": 2.4000000000000004,
+        "nodes": 18632,
+        "max_conductor_diff_over_peak": 0.005023990522416207,
+        "peak_B_fem": 2.709264965886443,
+        "max_on_axis_err_over_center": 0.0003875666946311549,
+        "seconds": 1.5
+      },
+      {
+        "h_fine_mm": 0.8333333333333334,
+        "far_boundary_m": 2.4000000000000004,
+        "nodes": 55932,
+        "max_conductor_diff_over_peak": 0.0013881439076125696,
+        "peak_B_fem": 2.712906016848214,
+        "max_on_axis_err_over_center": 0.0001634547587924399,
+        "seconds": 9.8
+      },
+      {
+        "h_fine_mm": 0.4166666666666667,
+        "far_boundary_m": 4.800000000000001,
+        "nodes": 193160,
+        "max_conductor_diff_over_peak": 0.00031295893606518533,
+        "peak_B_fem": 2.7138558811045908,
+        "max_on_axis_err_over_center": 0.00011467584319101314,
+        "seconds": 95.9
+      }
+    ]
+  },
+  "filament_grid_on_conductor": [
+    {
+      "nr": 2,
+      "nz": 2,
+      "max_diff_over_peak": 0.22517485429894318
+    },
+    {
+      "nr": 4,
+      "nz": 3,
+      "max_diff_over_peak": 0.072451810597162
+    },
+    {
+      "nr": 8,
+      "nz": 6,
+      "max_diff_over_peak": 0.028792759163453495
+    },
+    {
+      "nr": 16,
+      "nz": 12,
+      "max_diff_over_peak": 0.014476823933269767
+    }
+  ]
+}

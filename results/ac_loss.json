@@ -1,0 +1,140 @@
+{
+  "slab_vs_bean": {
+    "Jc_A_per_m2": 100000000.0,
+    "half_thickness_m": 0.001,
+    "freq_Hz": 50.0,
+    "Ec_V_per_m": 0.0001,
+    "runs": [
+      {
+        "Hm_over_Hp": 0.5,
+        "n": 15,
+        "Q_over_bean": 1.0431565127318585
+      },
+      {
+        "Hm_over_Hp": 0.5,
+        "n": 30,
+        "Q_over_bean": 1.0526656447757108
+      },
+      {
+        "Hm_over_Hp": 0.5,
+        "n": 60,
+        "Q_over_bean": 1.0417207481859974
+      },
+      {
+        "Hm_over_Hp": 0.5,
+        "n": 120,
+        "Q_over_bean": 1.0281229252297976
+      },
+      {
+        "Hm_over_Hp": 2.0,
+        "n": 15,
+        "Q_over_bean": 1.2925711916319447
+      },
+      {
+        "Hm_over_Hp": 2.0,
+        "n": 30,
+        "Q_over_bean": 1.1568539219334273
+      },
+      {
+        "Hm_over_Hp": 2.0,
+        "n": 60,
+        "Q_over_bean": 1.0813836308219893
+      },
+      {
+        "Hm_over_Hp": 2.0,
+        "n": 120,
+        "Q_over_bean": 1.0421154318155246
+      }
+    ]
+  },
+  "ripple_estimate": {
+    "assumption": "1% sinusoidal ripple on every coil current at 1 Hz; each tape sees 1% of its coil's peak perpendicular field everywhere (upper-end); thin-strip critical state, no shielding by neighbouring turns, Jc frozen at the local DC value",
+    "tape_length_per_coil_m": 113.09733552923255,
+    "coils": [
+      {
+        "coil": "c00",
+        "I": 200.88618339989623,
+        "dB_perp_mT": 8.501429984169999,
+        "Q_mag_J_per_m": 5.362675397665057e-06,
+        "Q_transport_J_per_m": 2.0653929828174633e-14,
+        "P_W_at_1Hz": 0.00060650430111999,
+        "P_W_at_1Hz_cross_section_avg": 0.00011624915385995878
+      },
+      {
+        "coil": "c01",
+        "I": 772.7503581186353,
+        "dB_perp_mT": 32.673916210984174,
+        "Q_mag_J_per_m": 0.007244920392983016,
+        "Q_transport_J_per_m": 2.9797734815371395e-11,
+        "P_W_at_1Hz": 0.8193811959378239,
+        "P_W_at_1Hz_cross_section_avg": 0.15994951864555976
+      },
+      {
+        "coil": "c02",
+        "I": 1200.0,
+        "dB_perp_mT": 50.72624689494406,
+        "Q_mag_J_per_m": 0.06391861519809049,
+        "Q_transport_J_per_m": 3.208748085864028e-10,
+        "P_W_at_1Hz": 7.229025105912429,
+        "P_W_at_1Hz_cross_section_avg": 1.4795949562549313
+      },
+      {
+        "coil": "c10",
+        "I": 295.4298381516216,
+        "dB_perp_mT": 12.497085052907524,
+        "Q_mag_J_per_m": 4.287234771107154e-05,
+        "Q_transport_J_per_m": 1.657028922547819e-13,
+        "P_W_at_1Hz": 0.0048487483127455395,
+        "P_W_at_1Hz_cross_section_avg": 0.0009313674253600731
+      },
+      {
+        "coil": "c11",
+        "I": 546.2702216197329,
+        "dB_perp_mT": 23.062312541173792,
+        "Q_mag_J_per_m": 0.0011516814648883061,
+        "Q_transport_J_per_m": 4.5638503538796075e-12,
+        "P_W_at_1Hz": 0.13025210557343014,
+        "P_W_at_1Hz_cross_section_avg": 0.025319632550253306
+      },
+      {
+        "coil": "c12",
+        "I": 1200.0,
+        "dB_perp_mT": 50.73390323691714,
+        "Q_mag_J_per_m": 0.06394776334188894,
+        "Q_transport_J_per_m": 3.208428813032514e-10,
+        "P_W_at_1Hz": 7.2323216833080455,
+        "P_W_at_1Hz_cross_section_avg": 1.4794747380468922
+      },
+      {
+        "coil": "c20",
+        "I": 200.88618339989358,
+        "dB_perp_mT": 8.501429984169885,
+        "Q_mag_J_per_m": 5.3626753895149764e-06,
+        "Q_transport_J_per_m": 2.0654003014457887e-14,
+        "P_W_at_1Hz": 0.0006065043001982459,
+        "P_W_at_1Hz_cross_section_avg": 0.00011624915385903932
+      },
+      {
+        "coil": "c21",
+        "I": 772.7503581186364,
+        "dB_perp_mT": 32.67391621098422,
+        "Q_mag_J_per_m": 0.007244920392982893,
+        "Q_transport_J_per_m": 2.979773468833094e-11,
+        "P_W_at_1Hz": 0.81938119593781,
+        "P_W_at_1Hz_cross_section_avg": 0.1599495186455543
+      },
+      {
+        "coil": "c22",
+        "I": 1200.0,
+        "dB_perp_mT": 50.72624689494404,
+        "Q_mag_J_per_m": 0.06391861519809004,
+        "Q_transport_J_per_m": 3.208748085864028e-10,
+        "P_W_at_1Hz": 7.229025105912379,
+        "P_W_at_1Hz_cross_section_avg": 1.4795949562549313
+      }
+    ],
+    "total_W_peak_field_bound": 23.465448149495984,
+    "total_W_cross_section_avg": 4.785047186131202,
+    "note": "average uses the self-field only (neighbour ripple neglected) and Ic at the coil's worst point"
+  }
+}
