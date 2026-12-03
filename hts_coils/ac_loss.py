@@ -4,7 +4,7 @@
 analytic (per cycle, per unit length of conductor, J/m):
 - norris (1970) transport loss, thin strip and elliptical cross-section,
   i = I_peak / Ic.
-- brandt & indenbom (1993) magnetization loss of a thin strip of width 2a in a
+- halse (1970); brandt & indenbom (1993) magnetization loss of a thin strip of width 2a in a
   perpendicular ac field of amplitude B_m.
 - bean slab (per unit volume, J/m^3), the classic reference case.
 
@@ -34,7 +34,7 @@ def norris_ellipse(ic, i):
 def strip_magnetization_loss(ic, half_width, b_m):
     """thin strip (width 2a) in a perpendicular field of amplitude b_m (J/m per cycle).
 
-    brandt & indenbom: Q = 4 mu0 a^2 Jc d H_m [ (2/x) ln cosh x - tanh x ],
+    halse / brandt-indenbom: Q = 4 mu0 a^2 Jc d H_m [ (2/x) ln cosh x - tanh x ],
     x = H_m / H_d, H_d = Jc d / pi, with Jc d = Ic / (2a) the critical sheet current.
     """
     a = half_width

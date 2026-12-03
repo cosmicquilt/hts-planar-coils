@@ -29,7 +29,7 @@ class ConductorReport:
     ic_min: float  # A, lowest Ic on the conductor at the operating temperature
     load_fraction: float  # |I| / ic_min
     t_cs: float  # K, lowest current-sharing temperature
-    hoop_stress: float  # Pa, J_e B_z r upper bound (turns carry their own load)
+    hoop_stress: float  # Pa, J_e B_z r estimate (each turn carries its own load)
 
 
 class ArrayModel:

@@ -44,15 +44,17 @@ CU_RHO_273 = 1.54e-8  # ohm m
 
 
 def cu_resistivity(t, rrr=100.0):
-    """copper resistivity (ohm m): bloch-gruneisen phonon term (theta_R = 343 K)
-    scaled to 1.54e-8 ohm m at 273 K, plus a residual term set by RRR.
+    """copper resistivity (ohm m): bloch-gruneisen phonon term with theta_R set to
+    copper's debye temperature (343 K), scaled to 1.54e-8 ohm m at 273 K (matula 1979), plus a residual term set by RRR.
     magnetoresistance is neglected, which underestimates rho in field."""
     rho_ph = CU_RHO_273 * _bloch_gruneisen(t) / _BG_273
     return rho_ph + CU_RHO_273 / (rrr - 1)
 
 
 def cu_conductivity(t, rrr=100.0):
-    """copper thermal conductivity (W/m/K) from the wiedemann-franz law."""
+    """copper thermal conductivity (W/m/K) from the wiedemann-franz law. accurate near
+    room temperature and in the residual-resistivity limit; overestimates k at
+    intermediate temperatures (the lorenz ratio of copper has a minimum near 60 K)."""
     return LORENZ * np.asarray(t, dtype=float) / cu_resistivity(t, rrr)
 
 
@@ -75,8 +77,9 @@ def debye_heat_capacity(t, theta_d):
 
 def hastelloy_specific_heat(t):
     """rough hastelloy C-276 c_p (J/kg/K): debye term (theta_D = 400 K) plus an
-    electronic term gamma T with gamma = 5 mJ/mol/K^2. this is an estimate (about
-    0.40 J/g/K at 300 K against ~0.43 measured); it is the weakest input here."""
+    electronic term gamma T with gamma = 5 mJ/mol/K^2. this is an estimate (0.39
+    J/g/K at 300 K against ~0.43 on datasheets, about 9% low; the debye term alone
+    gives 0.36); it is the weakest input here."""
     t = np.asarray(t, dtype=float)
     return (debye_heat_capacity(t, 400.0) + 5e-3 * t) / HAST_MOLAR_MASS
 

@@ -25,7 +25,7 @@ magnet.
 | `critical_current.py` | REBCO Ic(B, T, theta), current-sharing temperature, load fraction | the published scaling it implements |
 | `design.py` | field on every conductor of the array, Ic margin, J B r hoop stress, capped least-squares current fit | linearity, neighbour-field convergence, exact recovery of a reachable target |
 | `materials.py`, `quench.py` | copper and hastelloy properties; 0d adiabatic hot spot; 1d normal-zone propagation with current sharing, detection and dump | wilson's exact propagation speed, energy conservation, closed-form adiabatic integral |
-| `ac_loss.py` | norris transport loss, brandt-indenbom strip magnetization loss, bean slab, and a numerical 1d H-formulation with a power-law E(J) | low- and high-amplitude limits; the H-formulation converges to bean as n grows |
+| `ac_loss.py` | norris transport loss, halse / brandt-indenbom strip magnetization loss, bean slab, and a numerical 1d H-formulation with a power-law E(J) | low- and high-amplitude limits; the H-formulation converges to bean as n grows |
 | `data_qa.py` | fits Ic (1 uV/cm) and n-value to V(I) ramps and flags bad records | a synthetic campaign with nine kinds of injected faults |
 
 ## 1. magnetostatics, and why the self-field is semi-analytic
@@ -85,18 +85,28 @@ currents the same patch can be matched to 1.3% at 25 cm but only to 18% at
 error, load, temperature margin and stress all move together with the cap, so
 choosing the cap is a real trade-off. the stress number assumes each turn
 carries its own hoop load, with no help from neighbouring turns or a support
-structure, so it is an upper bound. it is still high enough to show that the
-mechanical design matters as much as Ic here.
+structure. that is usually conservative for a thick winding, but screening
+currents (not modeled) can raise the local stress above it. 517 MPa is below
+the measured irreversible limits of hastelloy-substrate tapes (about 690 to
+840 MPa; barth et al., supercond. sci. technol. 28, 045011, 2015) but in the
+range where reinforcement is normally added, so the mechanical design matters
+as much as Ic here.
 
 **the critical-current model.** senatore et al. (supercond. sci. technol. 29,
 014002, 2016) measured REBCO tape from six manufacturers. their Jc follows
-Jc = Jc0 exp(-T/T*) B^-alpha from 4.2 to about 50 K and from about 0.1 T up to
-60% of the irreversibility field, with alpha of 0.55 to 0.75 and T* of 20 to
-30 K. this code uses alpha = 0.7 and T* = 25 K. field angle enters through an
-anisotropic effective field with gamma = 3. that is an assumption: real tapes
-with artificial pinning have angular peaks this smooth form misses. the
-absolute scale, Ic(20 K, 5 T, B || c) = 700 A per 4 mm of width, is an
-illustrative value. a real study would anchor it to vendor or in-house
+Jc = Jc0 exp(-T/T*) B^-alpha (their eq. 2) from about 0.1 T up to 60% of the
+irreversibility field. with B along the tape normal the exponential temperature
+law holds up to about 50 K (about 40 K with B in the tape plane), alpha is 0.55
+to 0.75, and T* is 20 to 30 K at 0.5 T (it varies with field and angle). this
+code uses alpha = 0.7 and T* = 25 K. field angle enters through an anisotropic
+effective field with gamma = 3, a fitted effective value rather than the
+material's mass anisotropy. that is an assumption: real tapes with artificial
+pinning have angular peaks this smooth form misses, though B || c is still the
+worst case at 20 K. the absolute scale, Ic(20 K, 5 T, B || c) = 700 A per 4 mm
+of width at 1 uV/cm, is an illustrative value at the high end of current
+fusion-grade tape; published high-field data scaled down to 5 T suggest
+roughly 450 to 650 A per 4 mm for the leading tapes, and some vendors are well
+below that. a real study would anchor it to vendor or in-house
 short-sample data, which is what section 5 is for.
 
 ## 3. quench
@@ -113,8 +123,10 @@ detection triggers on the resistive voltage, then the current is held for
   propagation speed has an exact answer (wilson). the solver is within 0.76%,
   0.36%, 0.14% and 0.08% of it at 125 to 1000 cells.
 - **propagation:** 15 cm/s at 40% of Ic, rising to 1.4 m/s at 90% (at 1200 A,
-  about 50 cm/s). the normal zone grows slowly while the copper heats fast,
-  which is why HTS quench detection is hard.
+  about 50 cm/s), two to three orders of magnitude slower than in LTS magnets
+  and in line with published REBCO analyses (bonura & senatore,
+  arXiv:1606.05073). the small normal zone heats quickly while its resistive voltage, which is what
+  detection sees, grows slowly. that is why HTS quench detection is hard.
 - **protection at 1200 A:** detecting at 100 mV takes 8 ms and the hot spot
   peaks at 135 K. at 300 mV it reaches 219 K, and at 1 V 399 K. the 0d
   adiabatic estimate (no conduction, no current sharing) bounds every 1d
@@ -124,13 +136,15 @@ detection triggers on the resistive voltage, then the current is held for
   stays under 200 K for the whole 100 ms shown.
 
 limits: a single tape, with no turn-to-turn conduction, no cooling and no
-magnetoresistance. the hastelloy heat capacity is a debye-model estimate
-(about 6% low at room temperature). copper uses the NIST OFHC heat-capacity
-fit, a bloch-gruneisen resistivity and wiedemann-franz conductivity.
+magnetoresistance. the hastelloy heat capacity is a debye-plus-electronic estimate
+(about 9% below the ~427 J/kg/K datasheet value at room temperature). copper
+uses the NIST OFHC heat-capacity fit (held at its 300 K value above 300 K), a
+bloch-gruneisen resistivity and wiedemann-franz conductivity, which
+overestimates k by up to tens of percent between about 20 and 100 K.
 
 ## 4. ac loss
 
-![norris transport loss, brandt-indenbom strip magnetization loss, and the numerical H-formulation slab converging to bean](results/ac_loss.png)
+![norris transport loss, halse / brandt-indenbom strip magnetization loss, and the numerical H-formulation slab converging to bean](results/ac_loss.png)
 
 - the analytic formulas are tested against their low- and high-amplitude limits.
 - **(c)** a 1d slab solved with the H-formulation and a power-law E(J), the

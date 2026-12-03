@@ -33,7 +33,7 @@ class ConstantConductor:
     c: float  # J/m/K
     k: float  # W m/K
     r: float  # ohm/m when normal
-    t_t: float  # K, transition temperature
+    t_t: float  # K, where joule heating switches on (wilson's theta_t; in a real tape between T_cs and T_c)
     width: float = 0.02  # K, smoothing of the heating step
 
     def heat_capacity(self, t):
@@ -54,7 +54,8 @@ class ConstantConductor:
         return i * self.r * s
 
     def wilson_velocity(self, i, t0):
-        """adiabatic normal-zone speed, v = I/C' sqrt(R' K' / (T_t - T0))."""
+        """wilson's adiabatic normal-zone speed, v = I/C' sqrt(R' K' / (T_t - T0)),
+        i.e. (J / gamma C) sqrt(rho k / (theta_t - theta_0)). exact for constant properties."""
         return i / self.c * np.sqrt(self.r * self.k / (self.t_t - t0))
 
 

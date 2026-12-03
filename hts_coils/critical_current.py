@@ -5,9 +5,11 @@ field and temperature scaling follow senatore et al., supercond. sci. technol.
 
     Jc(T, B) = Jc0 exp(-T / T*) B^(-alpha),
 
-which they found to hold from 4.2 K to ~50 K and from ~0.1 T up to ~60% of the
-irreversibility field for tapes from six manufacturers, with alpha ~ 0.55-0.75
-(B || c) and T* ~ 20-30 K. defaults below (alpha = 0.7, T* = 25 K) sit inside
+which holds from ~0.1 T up to ~60% of the irreversibility field for tapes from
+six manufacturers; the exponential T law holds to ~50 K for B || c (~40 K for
+B || ab), with alpha ~ 0.55-0.75 (B || c, nearly constant 5-40 K) and
+T* ~ 20-30 K at 0.5 T (T* varies with field and angle). their Ic criterion is
+0.1 uV/cm. defaults below (alpha = 0.7, T* = 25 K) sit inside
 those reported ranges; they are not a fit to any one tape.
 
 anisotropy uses the blatter-geshkenbein-larkin effective field,
@@ -17,7 +19,9 @@ smooth form does not capture; gamma is an assumption to replace with vendor
 angular data.
 
 the absolute scale is set by one reference point, Ic_ref at (B_ref, T_ref,
-B || c). the default is illustrative; a design study should anchor it to the
+B || c). Ic_ref is meant at 1 uV/cm, the criterion data_qa.py uses;
+senatore et al. quote Ic at 0.1 uV/cm, which reads several percent lower for
+n of 20-40. the default is illustrative; a design study should anchor it to the
 supplier's certificate or in-house short-sample data (see data_qa.py).
 """
 from dataclasses import dataclass
@@ -32,7 +36,7 @@ class RebcoIc:
     t_ref: float = 20.0  # K
     alpha: float = 0.7
     t_star: float = 25.0  # K
-    gamma: float = 3.0  # anisotropy, B || ab vs B || c at equal |B|
+    gamma: float = 3.0  # effective-field anisotropy (fit value); Ic(B||ab)/Ic(B||c) = gamma**alpha ~ 2.2
     b_floor: float = 0.1  # T; below this the power law is held flat (out of fit range)
     tc: float = 92.0  # K; smooth cutoff so Ic -> 0 at Tc: -0.1% at 30 K, -2.6% at 50 K
 
