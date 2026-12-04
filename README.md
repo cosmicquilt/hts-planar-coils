@@ -106,7 +106,7 @@ worst case at 20 K. the absolute scale, Ic(20 K, 5 T, B || c) = 700 A per 4 mm
 of width at 1 uV/cm, is an illustrative value. it is about 75% of a recent
 superpower high-field tape in the robinson research institute's HTS wire
 critical current database (about 2,330 A/cm, or 930 A per 4 mm, at 20 K,
-5 T, B || c), so the margins in section 2 are on the conservative side for
+5 T, B || c; doi:10.6084/m9.figshare.30184966.v1), so the margins in section 2 are on the conservative side for
 tape of that grade. a real study would anchor it to vendor or in-house
 short-sample data, which is what section 5 is for.
 
