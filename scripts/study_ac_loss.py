@@ -88,7 +88,7 @@ bm = np.logspace(-4, 0, 100)
 q = strip_magnetization_loss(IC, WIDTH / 2, bm)
 jcd = IC / WIDTH
 bd = MU0 * jcd / np.pi
-ax[1].loglog(bm * 1e3, q, color=plotstyle.SERIES[0], label="brandt & indenbom")
+ax[1].loglog(bm * 1e3, q, color=plotstyle.SERIES[0], label="halse / brandt-indenbom")
 ax[1].loglog(bm * 1e3, 4 * MU0 * (WIDTH / 2) ** 2 * jcd * (bm / MU0), ":", color=plotstyle.MUTED, lw=1.2,
              label="full-penetration limit")
 ax[1].axvline(bd * 1e3, color=plotstyle.MUTED, ls="--", lw=1)

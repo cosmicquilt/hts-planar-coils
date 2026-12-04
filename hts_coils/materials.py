@@ -23,7 +23,8 @@ _NIST_CU_CP = [-1.91844, -0.15973, 8.61013, -18.996, 21.9661, -12.7328, 3.54322,
 
 
 def cu_specific_heat(t):
-    """OFHC copper c_p (J/kg/K), NIST cryogenic materials database fit, 4-300 K."""
+    """OFHC copper c_p (J/kg/K), NIST cryogenic materials database fit, 4-300 K.
+    held at the 300 K value above 300 K (slightly low, so hot spots read slightly high)."""
     x = np.log10(np.clip(t, 4.0, 300.0))
     return 10 ** sum(c * x ** i for i, c in enumerate(_NIST_CU_CP))
 

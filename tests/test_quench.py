@@ -11,6 +11,9 @@ def test_copper_properties_are_sensible():
     assert mat.cu_specific_heat(20.0) == pytest.approx(7.5, rel=0.05)
     assert mat.cu_resistivity(293.0) == pytest.approx(1.70e-8, rel=0.03)
     assert mat.cu_resistivity(4.0, rrr=100) == pytest.approx(1.54e-8 / 99, rel=0.01)
+    # the README quotes the hastelloy estimate as about 9% below the ~427 J/kg/K
+    # datasheet value at room temperature; keep that sentence true
+    assert 1 - mat.hastelloy_specific_heat(300.0) / 427.0 == pytest.approx(0.094, abs=0.01)
 
 
 def test_1d_front_speed_matches_wilson():
