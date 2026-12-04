@@ -103,10 +103,11 @@ effective field with gamma = 3, a fitted effective value rather than the
 material's mass anisotropy. that is an assumption: real tapes with artificial
 pinning have angular peaks this smooth form misses, though B || c is still the
 worst case at 20 K. the absolute scale, Ic(20 K, 5 T, B || c) = 700 A per 4 mm
-of width at 1 uV/cm, is an illustrative value at the high end of current
-fusion-grade tape; published high-field data scaled down to 5 T suggest
-roughly 450 to 650 A per 4 mm for the leading tapes, and some vendors are well
-below that. a real study would anchor it to vendor or in-house
+of width at 1 uV/cm, is an illustrative value. it is about 75% of a recent
+superpower high-field tape in the robinson research institute's HTS wire
+critical current database (about 2,330 A/cm, or 930 A per 4 mm, at 20 K,
+5 T, B || c), so the margins in section 2 are on the conservative side for
+tape of that grade. a real study would anchor it to vendor or in-house
 short-sample data, which is what section 5 is for.
 
 ## 3. quench
