@@ -97,8 +97,8 @@ as much as Ic here.
 014002, 2016) measured REBCO tape from six manufacturers. their Jc follows
 Jc = Jc0 exp(-T/T*) B^-alpha (their eq. 2) from about 0.1 T up to 60% of the
 irreversibility field. with B along the tape normal the exponential temperature
-law holds up to about 50 K (about 40 K with B in the tape plane), alpha is 0.55
-to 0.75, and T* is 20 to 30 K at 0.5 T (it varies with field and angle). this
+law holds up to about 50 K (from 10 to about 40 K with B in the tape
+plane), alpha is 0.55 to 0.75, and T* is 20 to 30 K at 0.5 T (it varies with field and angle). this
 code uses alpha = 0.7 and T* = 25 K. field angle enters through an anisotropic
 effective field with gamma = 3, a fitted effective value rather than the
 material's mass anisotropy. that is an assumption: real tapes with artificial

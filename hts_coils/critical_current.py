@@ -6,7 +6,7 @@ field and temperature scaling follow senatore et al., supercond. sci. technol.
     Jc(T, B) = Jc0 exp(-T / T*) B^(-alpha),
 
 which holds from ~0.1 T up to ~60% of the irreversibility field for tapes from
-six manufacturers; the exponential T law holds to ~50 K for B || c (~40 K for
+six manufacturers; the exponential T law holds to ~50 K for B || c (10-40 K for
 B || ab), with alpha ~ 0.55-0.75 (B || c, nearly constant 5-40 K) and
 T* ~ 20-30 K at 0.5 T (T* varies with field and angle). their Ic criterion is
 0.1 uV/cm. defaults below (alpha = 0.7, T* = 25 K) sit inside
