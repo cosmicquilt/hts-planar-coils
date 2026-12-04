@@ -1,7 +1,8 @@
 """design study: a 3 x 3 array of planar REBCO pancakes with independent currents.
 
-1. field shaping: choose the nine currents (tikhonov least squares) so that B_z
-   on a target plane follows a prescribed pattern, and trace the trade-off
+1. field shaping: choose the nine currents (least squares with every current
+   held inside a cap) so that B_z on a target plane follows a prescribed
+   pattern, and trace the trade-off
    between how well the pattern is matched and how hard the conductor is pushed.
 2. operating-current scan with all coils equal: peak field, Ic load fraction,
    current-sharing temperature and hoop stress.

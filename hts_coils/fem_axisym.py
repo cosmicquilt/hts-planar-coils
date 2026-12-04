@@ -13,7 +13,8 @@ weighted laplacian with weak form
 B_r = -(1/r) dpsi/dz, B_z = (1/r) dpsi/dr. the coil is symmetric about z = 0, so
 only z >= 0 is meshed (dpsi/dz = 0 there is the natural boundary condition).
 psi = 0 on the axis and on a far boundary; truncating the open domain is the
-main modeling error and is measured in tests/ by moving that boundary.
+main modeling error and is measured in scripts/validate_fields.py by moving
+that boundary.
 """
 import numpy as np
 from skfem import Basis, BilinearForm, ElementTriP2, LinearForm, MeshTri, condense, solve

@@ -52,18 +52,26 @@ for c in coils:
     total += p
     rows.append({"coil": c["name"], "I": c["current"], "dB_perp_mT": 1e3 * db, "Q_mag_J_per_m": q_mag,
                  "Q_transport_J_per_m": q_tr, "P_W_at_1Hz": p})
-# cross-section average: self-field B_r (the component normal to the tape) on a
-# grid through the winding pack; each turn's loss uses its own local ripple
+# cross-section average: self-field B_r (the component normal to the tape) at the
+# midpoints of a grid through the winding pack, weighted by turn length (2 pi r).
+# each grid cell is treated as a strip in its own uniform ripple, which is a rough
+# estimate: the real B_r varies across each tape's width (antisymmetric about the
+# mid-plane), and DC transport current, dynamic resistance and shielding by
+# neighbouring turns are left out.
 from hts_coils.solenoid import pack_field  # noqa: E402
 
 A1, A2, H = 0.08, 0.10, 0.012
-rg, zg = np.meshgrid(np.linspace(A1, A2, 11), np.linspace(-H / 2, H / 2, 9))
+NR, NZ = 20, 24
+r_mid = A1 + (np.arange(NR) + 0.5) * (A2 - A1) / NR
+z_mid = -H / 2 + (np.arange(NZ) + 0.5) * H / NZ
+rg, zg = np.meshgrid(r_mid, z_mid)
+w_r = rg.ravel() / rg.mean()  # turn-length weight
 br_per_amp, _ = pack_field(A1, A2, H, 200 / ((A2 - A1) * H), rg.ravel(), zg.ravel())
 total_avg = 0.0
 for row, c in zip(rows, coils):
     db_local = 0.01 * abs(c["current"]) * np.abs(br_per_amp)
     q_local = strip_magnetization_loss(c["ic_min"], WIDTH / 2, np.maximum(db_local, 1e-12))
-    p_avg = float(np.mean(q_local)) * tape_per_coil * 1.0
+    p_avg = float(np.mean(q_local * w_r)) * tape_per_coil * 1.0
     row["P_W_at_1Hz_cross_section_avg"] = p_avg
     total_avg += p_avg
 summary["ripple_estimate"] = {

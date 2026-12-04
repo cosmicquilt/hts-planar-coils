@@ -29,7 +29,7 @@ class ConductorReport:
     ic_min: float  # A, lowest Ic on the conductor at the operating temperature
     load_fraction: float  # |I| / ic_min
     t_cs: float  # K, lowest current-sharing temperature
-    hoop_stress: float  # Pa, J_e B_z r estimate (each turn carries its own load)
+    hoop_stress: float  # Pa, largest tensile J_e B_z r (each turn carries its own load)
 
 
 class ArrayModel:
@@ -92,7 +92,8 @@ class ArrayModel:
             local = (self.points[k] - np.asarray(coil.center)) @ rot
             r = np.hypot(local[:, 0], local[:, 1])
             bz_local = (b @ rot)[:, 2]
-            hoop = float(np.max(np.abs(coil.current_density(currents[k]) * bz_local * r)))
+            # tensile (outward) hoop load only; inward (compressive) loading is not hoop tension
+            hoop = float(np.max(coil.current_density(currents[k]) * bz_local * r))
             out.append(ConductorReport(coil.name, currents[k], float(bmag.max()), float(bperp.max()),
                                        float(ic[j]), i_op / float(ic[j]), t_cs, hoop))
         return out

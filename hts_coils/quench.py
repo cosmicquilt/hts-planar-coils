@@ -7,8 +7,10 @@ everything is per unit length of conductor:
 
 1d model (along the tape, adiabatic, symmetry at x = 0):
     C'(T) dT/dt = d/dx (K'(T) dT/dx) + q'(T, I) + heater(x, t)
-with current sharing: the superconductor carries min(I, Ic(B, T)), the rest
-flows in the normal metals, so q' = (I - Ic)^2 R' when I > Ic, else 0.
+with current sharing: the superconductor carries min(I, Ic(B, T)) and the
+normal metals carry the rest, in parallel at one electric field
+E = (I - Ic) R'. the heating is the full I E = I (I - Ic) R' (normal metal
+plus flux flow in the superconductor) when I > Ic, else 0.
 
 limits: no transverse (turn-to-turn) conduction, no cooling, no
 magnetoresistance, field held fixed along the length. the hot-spot numbers are
@@ -105,8 +107,9 @@ class RebcoTape:
         return self.ic_model.ic(self.b, t, self.theta)
 
     def joule(self, t, i):
-        i_n = np.maximum(np.abs(i) - self.ic(t), 0.0)
-        return i_n ** 2 * self.resistance(t)
+        """heating per length (W/m): I E, which includes the flux-flow loss in the
+        superconductor, not only the (I - Ic)^2 R' in the normal metals."""
+        return np.abs(i) * self.efield(t, i)
 
     def efield(self, t, i):
         """electric field along the tape (V/m): the normal-metal share times R'."""

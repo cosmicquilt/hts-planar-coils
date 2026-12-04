@@ -52,16 +52,44 @@ def cu_resistivity(t, rrr=100.0):
     return rho_ph + CU_RHO_273 / (rrr - 1)
 
 
+# NIST cryogenic materials database, OFHC copper thermal conductivity (rev. 2010):
+# log10 k = (a + c T^0.5 + e T + g T^1.5 + i T^2) / (1 + b T^0.5 + d T + f T^1.5 + h T^2),
+# 4-300 K, 1-2% fit error, coefficients a..i per RRR
+_NIST_CU_K = {
+    50: (1.8743, -0.41538, -0.6018, 0.13294, 0.26426, -0.0219, -0.051276, 0.0014871, 0.003723),
+    100: (2.2154, -0.47461, -0.88068, 0.13871, 0.29505, -0.02043, -0.04831, 0.001281, 0.003207),
+    150: (2.3797, -0.4918, -0.98615, 0.13942, 0.30475, -0.019713, -0.046897, 0.0011969, 0.0029988),
+    300: (1.357, 0.3981, 2.669, -0.1346, -0.6683, 0.01342, 0.05773, 0.0002147, 0.0),
+    500: (2.8075, -0.54074, -1.2777, 0.15362, 0.36444, -0.02105, -0.051727, 0.0012226, 0.0030964),
+}
+
+
+def _nist_cu_k(t, rrr):
+    a, b, c, d, e, f, g, h, i = _NIST_CU_K[rrr]
+    s = np.sqrt(t)
+    return 10 ** ((a + c * s + e * t + g * t ** 1.5 + i * t ** 2)
+                  / (1 + b * s + d * t + f * t ** 1.5 + h * t ** 2))
+
+
 def cu_conductivity(t, rrr=100.0):
-    """copper thermal conductivity (W/m/K) from the wiedemann-franz law. accurate near
-    room temperature and in the residual-resistivity limit; overestimates k at
-    intermediate temperatures (the lorenz ratio of copper has a minimum near 60 K)."""
-    return LORENZ * np.asarray(t, dtype=float) / cu_resistivity(t, rrr)
+    """copper thermal conductivity (W/m/K), zero field: the NIST OFHC fit for
+    RRR = 50, 100, 150, 300 or 500 (4-300 K). above 300 K it is continued with the
+    wiedemann-franz temperature dependence. wiedemann-franz alone would overestimate
+    k by up to ~90% near 50 K for RRR 100. magnetoresistance is neglected."""
+    if int(round(rrr)) not in _NIST_CU_K:
+        raise ValueError(f"NIST copper k fit exists for RRR {sorted(_NIST_CU_K)}, not {rrr}")
+    rrr = int(round(rrr))
+    t = np.asarray(t, dtype=float)
+    tc = np.clip(t, 4.0, 300.0)
+    k = _nist_cu_k(tc, rrr)
+    wf = LORENZ * t / cu_resistivity(t, rrr)
+    wf300 = LORENZ * 300.0 / cu_resistivity(300.0, rrr)
+    return np.where(t > 300.0, _nist_cu_k(300.0, rrr) * wf / wf300, k)
 
 
 # ------------------------------------------------------------- hastelloy
 HAST_DENSITY = 8890.0
-HAST_MOLAR_MASS = 0.063  # kg/mol, mass-weighted average atom of C-276
+HAST_MOLAR_MASS = 0.063  # kg/mol, mole-averaged atomic mass of C-276
 HAST_RHO = 1.24e-6  # ohm m, nearly constant with temperature
 
 
